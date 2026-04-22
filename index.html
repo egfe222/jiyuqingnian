@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>技遇青年 - 大学生技能互助平台</title>
+    
+    <!-- 图标字体 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 样式文件 -->
+    <style>
+/*
+ * 技遇青年 - 样式表
+ * 1:1还原设计规范
+ * 色彩系统 / 字体规范 / 全局组件
+ */
+
+/* ============================================
+   1. CSS变量定义
+   ============================================ */
+:root {
+    /* 主色调 */
+    --primary: #7B61FF;
+    --primary-light: #9D8AFF;
+    
+    /* 功能色 */
+    --orange: #FF9500;
+    --green: #34C759;
+    --red: #FF3B30;
+    --yellow: #FFCC00;
+    --blue: #5AC8FA;
+    
+    /* 中性色 */
+    --bg-color: #F5F5F5;
+    --bg-white: #FFFFFF;
+    --text-primary: #1A1A1A;
+    --text-secondary: #666666;
+    --text-light: #999999;
+    --border: #EEEEEE;
+    
+    /* 间距 */
+    --spacing-xs: 8rpx;
+    --spacing-sm: 12rpx;
+    --spacing-md: 16rpx;
+    --spacing-lg: 20rpx;
+    --spacing-xl: 24rpx;
+    
+    /* 字体大小 */
+    --font-large: 36rpx;
+    --font-title: 32rpx;
+    --font-body: 28rpx;
+    --font-small: 24rpx;
+    --font-mini: 22rpx;
+    
+    /* 圆角 */
+    --radius-sm: 8rpx;
+    --radius-md: 12rpx;
+    --radius-lg: 16rpx;
+    --radius-xl: 24rpx;
+    --radius-full: 9999rpx;
+    
+    /* 导航高度 */
+    --nav-height: 100rpx;
+}
+
+/* 转换为px便于预览 */
+:root {
+    --spacing-xs: 4px;
+    --spacing-sm: 6px;
+    --spacing-md: 8px;
+    --spacing-lg: 10px;
+    --spacing-xl: 12px;
+    
+    --font-large: 18px;
+    --font-title: 16px;
+    --font-body: 14px;
+    --font-small: 12px;
+    --font-mini: 11px;
+    
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-full: 999px;
+    
+    --nav-height: 56px;
+}
+
+/* ============================================
+   2. 基础重置
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+button {
+    border: none;
+    background: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+input {
+    border: none;
+    outline: none;
+    font-family: inherit;
+}
+
+i {
+    font-style: normal;
+}
+
+/* ============================================
+   3. 应用容器
+   ============================================ */
+.app-container {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg-color);
+    position: relative;
+    padding-bottom: var(--nav-height);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.content-area {
+    padding: 12px 16px;
+}
+
+/* ============================================
+   4. 状态栏
+   ============================================ */
+.status-bar {
+    height: 24px;
+    padding: 4px var(--spacing-lg) 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.status-bar .time {
+    font-size: var(--font-small);
+    font-weight: 500;
+}
+
+/* ============================================
+   5. 首页头部
+   ============================================ */
+.home-header {
+    background: var(--bg-white);
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-md);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-shrink: 0;
+}
+
+.logo-img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+}
+
+.logo-text {
+    font-size: var(--font-title);
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--bg-color);
+    border-radius: var(--radius-full);
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+}
+
+.search-box i {
+    color: var(--text-light);
+    font-size: var(--font-small);
+}
+
+.search-box i:first-child {
+    color: var(--primary);
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    font-size: var(--font-small);
+}
+
+.search-box input::placeholder {
+    color: var(--text-light);
+}
+
+.message-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.message-icon i {
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.red-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+/* ============================================
+   6. 轮播Banner
+   ============================================ */
+.banner-wrapper {
+    margin-bottom: var(--spacing-lg);
+}
+
+.banner {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--blue) 100%);
+    border-radius: var(--radius-xl);
+    padding: 20px var(--spacing-xl);
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.banner-content h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 6px;
+}
+
+.banner-content p {
+    font-size: var(--font-small);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.banner-dots {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.banner-dots .dot {
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+}
+
+.banner-dots .dot.active {
+    background: white;
+    width: 16px;
+    border-radius: 3px;
+}
+
+/* ============================================
+   7. 功能九宫格
+   ============================================ */
+.function-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+}
+
+.grid-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.grid-item span {
+    font-size: var(--font-mini);
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   8. 通用区块
+   ============================================ */
+.section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.section-title {
+    font-size: var(--font-title);
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.section-title i {
+    color: var(--primary);
+}
+
+.more-link {
+    font-size: var(--font-small);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.more-link i {
+    font-size: 10px;
+}
+
+/* ============================================
+   9. 话题标签
+   ============================================ */
+.topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    justify-content: space-between;
+}
+
+.topic-tag {
+    padding: 6px 12px;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+}
+
+.topic-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.topic-border {
+    padding: 6px 14px;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* ============================================
+   10. 精选问答
+   ============================================ */
+.qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.qa-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.qa-card:active {
+    transform: scale(0.98);
+}
+
+.qa-title {
+    font-size: var(--font-title);
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: var(--spacing-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.qa-tags {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.tag-purple {
+    padding: 2px var(--spacing-sm);
+    background: rgba(123, 97, 255, 0.1);
+    color: var(--primary);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-mini);
+}
+
+.tag-small {
+    padding: 2px var(--spacing-sm);
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-mini);
+}
+
+.qa-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    font-size: var(--font-small);
+    color: var(--text-light);
+}
+
+.qa-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.qa-author {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.author-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author-name {
+    font-size: var(--font-small);
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   11. 热门资源
+   ============================================ */
+.resource-scroll {
+    display: flex;
+    gap: var(--spacing-md);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-sm);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.resource-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.resource-card {
+    flex-shrink: 0;
+    width: 180px;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.resource-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+}
+
+.resource-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.resource-type {
+    position: absolute;
+    top: var(--spacing-xs);
+    left: var(--spacing-xs);
+    padding: 2px var(--spacing-sm);
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-mini);
+}
+
+.resource-info {
+    padding: var(--spacing-sm);
+}
+
+.resource-info h4 {
+    font-size: var(--font-body);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.resource-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: var(--font-mini);
+    color: var(--text-light);
+}
+
+.resource-meta .rating {
+    color: var(--yellow);
+}
+
+/* ============================================
+   12. 技能服务
+   ============================================ */
+.service-scroll {
+    display: flex;
+    gap: var(--spacing-md);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-sm);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.service-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.service-card {
+    flex-shrink: 0;
+    width: 100px;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+}
+
+.service-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin-bottom: var(--spacing-xs);
+}
+
+.service-card h4 {
+    font-size: var(--font-body);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.service-tag {
+    padding: 2px var(--spacing-sm);
+    background: rgba(123, 97, 255, 0.1);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: var(--font-mini);
+}
+
+.service-rating {
+    font-size: var(--font-mini);
+    color: var(--yellow);
+}
+
+.service-price {
+    font-size: var(--font-small);
+    font-weight: 600;
+    color: var(--red);
+}
+
+/* ============================================
+   13. 兼职机会
+   ============================================ */
+.job-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.job-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.job-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.job-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.job-info {
+    flex: 1;
+}
+
+.job-info h4 {
+    font-size: var(--font-body);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.job-salary {
+    font-size: var(--font-small);
+    font-weight: 600;
+    color: var(--red);
+    margin-bottom: 2px;
+}
+
+.job-location {
+    font-size: var(--font-mini);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.job-badges {
+    flex-shrink: 0;
+}
+
+.badge-urgent {
+    padding: 2px var(--spacing-sm);
+    background: var(--red);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-mini);
+}
+
+.badge-city {
+    padding: 2px var(--spacing-sm);
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-mini);
+}
+
+/* ============================================
+   14. 发现页
+   ============================================ */
+.discover-header {
+    background: var(--primary);
+}
+
+.discover-search {
+    padding: 10px var(--spacing-md) 14px;
+}
+
+.search-box-white {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: var(--radius-full);
+    padding: 10px 16px;
+    gap: var(--spacing-sm);
+}
+
+.search-box-white i {
+    color: var(--primary);
+    font-size: var(--font-small);
+}
+
+.search-box-white input {
+    flex: 1;
+    background: transparent;
+    font-size: var(--font-small);
+}
+
+.search-box-white input::placeholder {
+    color: var(--text-light);
+}
+
+/* ============================================
+   15. 社区动态
+   ============================================ */
+.feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.feed-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.feed-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.feed-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.feed-user {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.feed-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.feed-time {
+    font-size: var(--font-mini);
+    color: var(--text-light);
+}
+
+.feed-title {
+    font-size: var(--font-title);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: var(--spacing-sm);
+}
+
+.feed-desc {
+    font-size: var(--font-body);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-md);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.feed-cover {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.feed-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.feed-tags {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.feed-actions {
+    display: flex;
+    gap: var(--spacing-lg);
+    font-size: var(--font-small);
+    color: var(--text-light);
+}
+
+.feed-actions span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ============================================
+   16. 消息中心
+   ============================================ */
+.message-header {
+    background: var(--bg-white);
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+}
+
+.page-title {
+    font-size: var(--font-title);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.batch-manage {
+    font-size: var(--font-small);
+    color: var(--primary);
+}
+
+.message-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--bg-white);
+}
+
+.tab-pill {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: var(--font-small);
+    color: var(--text-secondary);
+    background: var(--bg-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-pill.active {
+    background: #7B61FF;
+    color: white;
+    font-weight: 500;
+}
+
+.new-message-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-white);
+    font-size: var(--font-small);
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.clear-btn {
+    padding: 4px 10px;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    font-size: var(--font-mini);
+}
+
+.message-list {
+    background: var(--bg-white);
+}
+
+.message-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid #F0F0F0;
+    cursor: pointer;
+}
+
+.message-item:active {
+    background: var(--bg-color);
+}
+
+.msg-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.msg-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.msg-title {
+    font-size: var(--font-body);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.unread-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+.msg-desc {
+    font-size: var(--font-small);
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.msg-time {
+    font-size: var(--font-mini);
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+/* ============================================
+   17. 我的页面
+   ============================================ */
+.profile-header {
+    background: linear-gradient(135deg, #7B61FF 0%, #9D8AFF 50%, #7B61FF 100%);
+    padding-bottom: var(--spacing-xl);
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: 0 var(--spacing-lg);
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: var(--spacing-xs);
+}
+
+.profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px var(--spacing-sm);
+    background: var(--yellow);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--font-mini);
+    margin-bottom: var(--spacing-xs);
+}
+
+.profile-credit {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-small);
+    color: var(--yellow);
+    margin-bottom: var(--spacing-sm);
+}
+
+.profile-tags {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.tag-light {
+    padding: 2px var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: var(--font-mini);
+}
+
+/* 资产卡片 */
+.asset-card {
+    display: flex;
+    align-items: center;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-top: 12px;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.asset-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.asset-icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.asset-num {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.asset-label {
+    font-size: var(--font-mini);
+    color: var(--text-light);
+}
+
+.asset-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+}
+
+/* 菜单列表 */
+.menu-list {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:active {
+    background: var(--bg-color);
+}
+
+.menu-item i:first-child {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.menu-item span {
+    flex: 1;
+    font-size: var(--font-body);
+    color: var(--text-primary);
+}
+
+.menu-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: var(--red);
+    color: white;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.menu-item .arrow {
+    color: var(--text-light);
+    font-size: var(--font-small);
+}
+
+/* 资源网格 */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.resource-item {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.resource-item i {
+    font-size: 28px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.resource-num {
+    font-size: var(--font-title);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.resource-name {
+    font-size: var(--font-mini);
+    color: var(--text-light);
+}
+
+/* 成长网格 */
+.growth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.growth-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.growth-card i {
+    font-size: 32px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.growth-name {
+    font-size: var(--font-body);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.growth-progress,
+.growth-rating,
+.growth-count,
+.growth-score {
+    font-size: var(--font-small);
+    color: var(--text-secondary);
+}
+
+/* 底部功能 */
+.bottom-functions {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--spacing-lg) 0;
+}
+
+.function-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+.function-item i {
+    font-size: 22px;
+    color: var(--text-secondary);
+}
+
+.function-item span {
+    font-size: var(--font-mini);
+    color: var(--text-secondary);
+}
+
+.bottom-spacer {
+    height: var(--spacing-xl);
+}
+
+/* ============================================
+   18. 底部导航
+   ============================================ */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: var(--nav-height);
+    background: var(--bg-white);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    z-index: 100;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--spacing-sm) 0;
+    color: var(--text-light);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.nav-item i {
+    font-size: 20px;
+}
+
+.nav-item span {
+    font-size: 10px;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.nav-item.center {
+    flex: 1;
+}
+
+.nav-center-btn {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(123, 97, 255, 0.4);
+}
+
+.nav-badge {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 20px);
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: var(--radius-full);
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+}
+
+/* ============================================
+   19. Toast提示
+   ============================================ */
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-md);
+    font-size: var(--font-body);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ============================================
+   20. 动画效果
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page.active {
+    animation: fadeIn 0.25s ease;
+}
+
+/* 点击态效果 */
+.qa-card:active,
+.feed-card:active,
+.job-card:active,
+.resource-card:active,
+.growth-card:active,
+.resource-item:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+    transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+/* 新消息数字加粗更大 */
+.new-message-bar strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+</style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ========== 首页 ========== -->
+        <div class="page page-home active" id="page-home">
+            <!-- 顶部导航栏 -->
+            <div class="home-header">
+                <!-- 状态栏 -->
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                </div>
+                
+                <!-- Logo + 搜索 + 消息 -->
+                <div class="header-main">
+                    <div class="logo-area">
+                        <img src="https://jiyuqingnian-1424723922.cos.ap-guangzhou.myqcloud.com/logo.jpg" alt="技遇青年" class="logo-img">
+                        <span class="logo-text">技遇青年</span>
+                    </div>
+                    
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索技能、问题或资源">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    
+                    <div class="message-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="red-dot"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 轮播Banner -->
+                <div class="banner-wrapper">
+                    <div class="banner">
+                        <div class="banner-content">
+                            <h2>AI学习助手上线</h2>
+                            <p>智能问答，个性化学习路径</p>
+                        </div>
+                        <div class="banner-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 功能入口九宫格 -->
+                <div class="function-grid">
+                    <div class="grid-item" onclick="showToast('问答社区')">
+                        <div class="grid-icon" style="background: rgba(255, 149, 0, 0.15);">
+                            <i class="fas fa-comments" style="color: #FF9500;"></i>
+                        </div>
+                        <span>问答社区</span>
+                    </div>
+                    <div class="grid-item" onclick="showToast('AI助手')">
+                        <div class="grid-icon" style="background: rgba(123, 97, 255, 0.15);">
+                            <i class="fas fa-robot" style="color: #7B61FF;"></i>
+                        </div>
+                        <span>AI助手</span>
+                    </div>
+                    <div class="grid-item" onclick="showToast('资源库')">
+                        <div class="grid-icon" style="background: rgba(90, 200, 250, 0.15);">
+                            <i class="fas fa-book" style="color: #5AC8FA;"></i>
+                        </div>
+                        <span>资源库</span>
+                    </div>
+                    <div class="grid-item" onclick="showToast('技能接单')">
+                        <div class="grid-icon" style="background: rgba(52, 199, 89, 0.15);">
+                            <i class="fas fa-tools" style="color: #34C759;"></i>
+                        </div>
+                        <span>技能接单</span>
+                    </div>
+                    <div class="grid-item" onclick="showToast('兼职招聘')">
+                        <div class="grid-icon" style="background: rgba(255, 59, 48, 0.15);">
+                            <i class="fas fa-briefcase" style="color: #FF3B30;"></i>
+                        </div>
+                        <span>兼职招聘</span>
+                    </div>
+                    <div class="grid-item" onclick="showToast('达人专区')">
+                        <div class="grid-icon" style="background: rgba(255, 204, 0, 0.15);">
+                            <i class="fas fa-star" style="color: #FFCC00;"></i>
+                        </div>
+                        <span>达人专区</span>
+                    </div>
+                </div>
+                
+                <!-- 热门技能话题 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title"><i class="fas fa-lightbulb"></i> 热门技能话题</span>
+                    </div>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Python</span>
+                        <span class="topic-tag">UI设计</span>
+                        <span class="topic-tag">数据分析</span>
+                        <span class="topic-tag">四六级</span>
+                    </div>
+                </div>
+                
+                <!-- 精选问答 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title"><i class="fas fa-question-circle"></i> 精选问答</span>
+                        <span class="more-link">更多 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    
+                    <div class="qa-list">
+                        <div class="qa-card" onclick="showToast('查看问答详情')">
+                            <h3 class="qa-title">React Hooks 和传统 Class 组件有什么区别？</h3>
+                            <div class="qa-tags">
+                                <span class="tag-purple">React</span>
+                                <span class="tag-purple">前端开发</span>
+                            </div>
+                            <div class="qa-meta">
+                                <span><i class="fas fa-eye"></i> 1234</span>
+                                <span><i class="fas fa-comment"></i> 23</span>
+                                <div class="qa-author">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Zhang" alt="头像" class="author-avatar">
+                                    <span class="author-name">张小明</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="qa-card" onclick="showToast('查看问答详情')">
+                            <h3 class="qa-title">UI设计中如何快速提升配色能力？</h3>
+                            <div class="qa-tags">
+                                <span class="tag-purple">UI设计</span>
+                                <span class="tag-purple">配色</span>
+                            </div>
+                            <div class="qa-meta">
+                                <span><i class="fas fa-eye"></i> 856</span>
+                                <span><i class="fas fa-comment"></i> 15</span>
+                                <div class="qa-author">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Li" alt="头像" class="author-avatar">
+                                    <span class="author-name">李设计</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="qa-card" onclick="showToast('查看问答详情')">
+                            <h3 class="qa-title">Python数据分析入门应该学习哪些库？</h3>
+                            <div class="qa-tags">
+                                <span class="tag-purple">Python</span>
+                                <span class="tag-purple">数据分析</span>
+                            </div>
+                            <div class="qa-meta">
+                                <span><i class="fas fa-eye"></i> 2341</span>
+                                <span><i class="fas fa-comment"></i> 34</span>
+                                <div class="qa-author">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Wang" alt="头像" class="author-avatar">
+                                    <span class="author-name">王数据</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 热门资源 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title"><i class="fas fa-book-open"></i> 热门资源</span>
+                        <span class="more-link">更多 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    
+                    <div class="resource-scroll">
+                        <div class="resource-card" onclick="showToast('查看资源')">
+                            <div class="resource-cover">
+                                <img src="https://picsum.photos/320/200?random=10" alt="封面">
+                                <span class="resource-type">教程</span>
+                            </div>
+                            <div class="resource-info">
+                                <h4>React完整学习路线图</h4>
+                                <div class="resource-meta">
+                                    <span><i class="fas fa-download"></i> 5420</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card" onclick="showToast('查看资源')">
+                            <div class="resource-cover">
+                                <img src="https://picsum.photos/320/200?random=11" alt="封面">
+                                <span class="resource-type">文档</span>
+                            </div>
+                            <div class="resource-info">
+                                <h4>UI设计规范手册</h4>
+                                <div class="resource-meta">
+                                    <span><i class="fas fa-download"></i> 3280</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card" onclick="showToast('查看资源')">
+                            <div class="resource-cover">
+                                <img src="https://picsum.photos/320/200?random=12" alt="封面">
+                                <span class="resource-type">教程</span>
+                            </div>
+                            <div class="resource-info">
+                                <h4>Python数据分析实战</h4>
+                                <div class="resource-meta">
+                                    <span><i class="fas fa-download"></i> 4210</span>
+                                    <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 技能服务 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title"><i class="fas fa-tools"></i> 技能服务</span>
+                        <span class="more-link">更多 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    
+                    <div class="service-scroll">
+                        <div class="service-card" onclick="showToast('查看服务')">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chen" alt="头像" class="service-avatar">
+                            <h4>陈前端</h4>
+                            <span class="service-tag">前端开发</span>
+                            <div class="service-rating"><i class="fas fa-star"></i> 4.9</div>
+                            <div class="service-price">¥200/小时</div>
+                        </div>
+                        
+                        <div class="service-card" onclick="showToast('查看服务')">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Liu" alt="头像" class="service-avatar">
+                            <h4>刘设计师</h4>
+                            <span class="service-tag">UI设计</span>
+                            <div class="service-rating"><i class="fas fa-star"></i> 4.8</div>
+                            <div class="service-price">¥150/小时</div>
+                        </div>
+                        
+                        <div class="service-card" onclick="showToast('查看服务')">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Wang2" alt="头像" class="service-avatar">
+                            <h4>王数据</h4>
+                            <span class="service-tag">数据分析</span>
+                            <div class="service-rating"><i class="fas fa-star"></i> 4.9</div>
+                            <div class="service-price">¥180/小时</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 兼职机会 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title"><i class="fas fa-briefcase"></i> 兼职机会</span>
+                        <span class="more-link">更多 <i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    
+                    <div class="job-list">
+                        <div class="job-card" onclick="showToast('查看详情')">
+                            <div class="job-logo">
+                                <img src="https://picsum.photos/80/80?random=20" alt="Logo">
+                            </div>
+                            <div class="job-info">
+                                <h4>前端开发实习生</h4>
+                                <div class="job-salary">¥150-200/天</div>
+                                <div class="job-location"><i class="fas fa-map-marker-alt"></i> 北京</div>
+                            </div>
+                            <div class="job-badges">
+                                <span class="badge-urgent">紧急</span>
+                            </div>
+                        </div>
+                        
+                        <div class="job-card" onclick="showToast('查看详情')">
+                            <div class="job-logo">
+                                <img src="https://picsum.photos/80/80?random=21" alt="Logo">
+                            </div>
+                            <div class="job-info">
+                                <h4>UI设计助理</h4>
+                                <div class="job-salary">¥120-180/天</div>
+                                <div class="job-location"><i class="fas fa-map-marker-alt"></i> 上海</div>
+                            </div>
+                            <div class="job-badges">
+                                <span class="badge-city">上海</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-spacer"></div>
+            </div>
+        </div>
+        
+        <!-- ========== 发现页 ========== -->
+        <div class="page page-discover" id="page-discover">
+            <!-- 顶部搜索栏 -->
+            <div class="discover-header">
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                </div>
+                <div class="discover-search">
+                    <div class="search-box-white">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索技能问答、话题标签">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- 热门话题 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title">热门话题</span>
+                    </div>
+                    <div class="topic-cloud">
+                        <span class="topic-border">IT技术</span>
+                        <span class="topic-border">设计创作</span>
+                        <span class="topic-border">金融财经</span>
+                        <span class="topic-border">AI人工智能</span>
+                        <span class="topic-border">职业考证</span>
+                        <span class="topic-border">产品运营</span>
+                        <span class="topic-border">市场营销</span>
+                    </div>
+                </div>
+                
+                <!-- 社区动态列表 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title">社区动态</span>
+                    </div>
+                    
+                    <div class="feed-list">
+                        <div class="feed-card" onclick="showToast('查看动态')">
+                            <div class="feed-header">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ZhangTech" alt="头像" class="feed-avatar">
+                                <div class="feed-user">
+                                    <span class="feed-name">张技术 <i class="fas fa-crown" style="color: #FFCC00;"></i></span>
+                                    <span class="feed-time">2小时前</span>
+                                </div>
+                            </div>
+                            <h3 class="feed-title">React Hooks 和 Class Component 的性能对比分析</h3>
+                            <p class="feed-desc">最近在做项目重构，想了解函数组件和类组件在实际应用中的性能差异...</p>
+                            <img src="https://picsum.photos/400/225?random=30" alt="封面" class="feed-cover">
+                            <div class="feed-footer">
+                                <div class="feed-tags">
+                                    <span class="tag-small">前端开发</span>
+                                    <span class="tag-small">性能优化</span>
+                                </div>
+                                <div class="feed-actions">
+                                    <span><i class="fas fa-comment"></i> 28</span>
+                                    <span><i class="fas fa-heart"></i> 156</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feed-card" onclick="showToast('查看动态')">
+                            <div class="feed-header">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=AITech" alt="头像" class="feed-avatar">
+                                <div class="feed-user">
+                                    <span class="feed-name">AI探索者 <i class="fas fa-crown" style="color: #FFCC00;"></i></span>
+                                    <span class="feed-time">8小时前</span>
+                                </div>
+                            </div>
+                            <h3 class="feed-title">ChatGPT API 在实际项目中的应用案例分享</h3>
+                            <p class="feed-desc">本文将详细介绍如何在实际项目中使用ChatGPT API...</p>
+                            <div class="feed-footer">
+                                <div class="feed-tags">
+                                    <span class="tag-small">AI人工智能</span>
+                                    <span class="tag-small">职业考证</span>
+                                </div>
+                                <div class="feed-actions">
+                                    <span><i class="fas fa-comment"></i> 35</span>
+                                    <span><i class="fas fa-heart"></i> 178</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feed-card" onclick="showToast('查看动态')">
+                            <div class="feed-header">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ProductLi" alt="头像" class="feed-avatar">
+                                <div class="feed-user">
+                                    <span class="feed-name">产品小李</span>
+                                    <span class="feed-time">10小时前</span>
+                                </div>
+                            </div>
+                            <h3 class="feed-title">从0到1搭建用户增长体系的完整方法论</h3>
+                            <p class="feed-desc">用户增长是每个产品经理必须掌握的核心能力...</p>
+                            <img src="https://picsum.photos/400/225?random=31" alt="封面" class="feed-cover">
+                            <div class="feed-footer">
+                                <div class="feed-tags">
+                                    <span class="tag-small">产品运营</span>
+                                    <span class="tag-small">用户增长</span>
+                                </div>
+                                <div class="feed-actions">
+                                    <span><i class="fas fa-comment"></i> 51</span>
+                                    <span><i class="fas fa-heart"></i> 289</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-spacer"></div>
+            </div>
+        </div>
+        
+        <!-- ========== 消息中心 ========== -->
+        <div class="page page-message" id="page-message">
+            <!-- 顶部导航 -->
+            <div class="message-header">
+                <div class="status-bar">
+                    <span class="time">9:41</span>
+                </div>
+                <div class="header-nav">
+                    <h1 class="page-title">消息中心</h1>
+                    <span class="batch-manage">批量管理</span>
+                </div>
+            </div>
+            
+            <!-- 消息分类Tab -->
+            <div class="message-tabs">
+                <span class="tab-pill active">全部</span>
+                <span class="tab-pill">订单消息</span>
+                <span class="tab-pill">系统通知</span>
+                <span class="tab-pill">互动消息</span>
+            </div>
+            
+            <!-- 今日新消息提示 -->
+            <div class="new-message-bar">
+                <span>今日新消息 <strong style="color: #7B61FF;">12</strong> 条</span>
+                <span class="clear-btn">一键清理</span>
+            </div>
+            
+            <!-- 消息列表 -->
+            <div class="message-list">
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(255, 149, 0, 0.15);">
+                        <i class="fas fa-bell" style="color: #FF9500;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">您的技能订单已接单 <span class="unread-dot"></span></div>
+                        <div class="msg-desc">小李同学已接受您的Python课程订单...</div>
+                    </div>
+                    <div class="msg-time">10分钟前</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(255, 149, 0, 0.15);">
+                        <i class="fas fa-clock" style="color: #FF9500;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">订单待验收提醒 <span class="unread-dot"></span></div>
+                        <div class="msg-desc">您有1个订单已完成待验收...</div>
+                    </div>
+                    <div class="msg-time">1小时前</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(52, 199, 89, 0.15);">
+                        <i class="fas fa-check-circle" style="color: #34C759;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">课程审核通过通知 <span class="unread-dot"></span></div>
+                        <div class="msg-desc">恭喜您，您发布的《React进阶实战》课程已通过审核</div>
+                    </div>
+                    <div class="msg-time">2小时前</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(52, 199, 89, 0.15);">
+                        <i class="fas fa-file-alt" style="color: #34C759;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">兼职信息需补充材料</div>
+                        <div class="msg-desc">您发布的兼职信息缺少资质证明...</div>
+                    </div>
+                    <div class="msg-time">3小时前</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(255, 45, 85, 0.15);">
+                        <i class="fas fa-heart" style="color: #FF3B30;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">收到新的点赞 <span class="unread-dot"></span></div>
+                        <div class="msg-desc">用户"技能达人"赞了你的动态...</div>
+                    </div>
+                    <div class="msg-time">5小时前</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(90, 200, 250, 0.15);">
+                        <i class="fas fa-comment" style="color: #5AC8FA;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">新评论通知</div>
+                        <div class="msg-desc">用户"编程小白"评论了你的课程...</div>
+                    </div>
+                    <div class="msg-time">昨天 20:30</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(123, 97, 255, 0.15);">
+                        <i class="fas fa-star" style="color: #7B61FF;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">为您推荐合适的技能课程 <span class="unread-dot"></span></div>
+                        <div class="msg-desc">根据您的学习记录，推荐《Vue3组件化开发》课程</div>
+                    </div>
+                    <div class="msg-time">昨天 18:00</div>
+                </div>
+                
+                <div class="message-item" onclick="showToast('查看消息')">
+                    <div class="msg-icon" style="background: rgba(123, 97, 255, 0.15);">
+                        <i class="fas fa-user-friends" style="color: #7B61FF;"></i>
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-title">搭子邀请提醒</div>
+                        <div class="msg-desc">AI为您匹配到志同道合的学习搭子...</div>
+                    </div>
+                    <div class="msg-time">2天前</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========== 我的页面 ========== -->
+        <div class="page page-profile" id="page-profile">
+            <!-- 个人信息头部 -->
+            <div class="profile-header">
+                <div class="status-bar">
+                    <span class="time" style="color: white;">9:41</span>
+                </div>
+                <div class="profile-info">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Wang" alt="头像" class="profile-avatar">
+                    <div class="profile-details">
+                        <h2 class="profile-name">王小明</h2>
+                        <div class="profile-badge">
+                            <i class="fas fa-crown"></i> 达人认证
+                        </div>
+                        <div class="profile-credit">
+                            <i class="fas fa-star"></i> 信用分 850
+                        </div>
+                        <div class="profile-tags">
+                            <span class="tag-light">UI设计</span>
+                            <span class="tag-light">前端开发</span>
+                            <span class="tag-light">产品经理</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- 资产数据卡片 -->
+                <div class="asset-card">
+                    <div class="asset-item">
+                        <div class="asset-icon" style="color: #FF9500;">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="asset-num" style="color: #FF9500;">2580</div>
+                        <div class="asset-label">积分</div>
+                    </div>
+                    <div class="asset-divider"></div>
+                    <div class="asset-item">
+                        <div class="asset-icon" style="color: #34C759;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="asset-num" style="color: #34C759;">¥128.5</div>
+                        <div class="asset-label">余额</div>
+                    </div>
+                    <div class="asset-divider"></div>
+                    <div class="asset-item">
+                        <div class="asset-icon" style="color: #FF3B30;">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="asset-num" style="color: #FF3B30;">3张</div>
+                        <div class="asset-label">优惠券</div>
+                    </div>
+                </div>
+                
+                <!-- 我的足迹 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title">我的足迹</span>
+                    </div>
+                    <div class="menu-list">
+                        <div class="menu-item" onclick="showToast('浏览历史')">
+                            <i class="fas fa-history" style="color: #7B61FF;"></i>
+                            <span>浏览历史</span>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="menu-item" onclick="showToast('收藏管理')">
+                            <i class="fas fa-heart" style="color: #FF3B30;"></i>
+                            <span>收藏管理</span>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 我的服务 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title">我的服务</span>
+                    </div>
+                    <div class="menu-list">
+                        <div class="menu-item" onclick="showToast('我的订单')">
+                            <i class="fas fa-file-alt" style="color: #FF9500;"></i>
+                            <span>我的订单</span>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="menu-item" onclick="showToast('我的发布')">
+                            <i class="fas fa-cloud-upload-alt" style="color: #7B61FF;"></i>
+                            <span>我的发布</span>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="menu-item" onclick="showToast('我的接单')">
+                            <i class="fas fa-clipboard-list" style="color: #34C759;"></i>
+                            <span>我的接单</span>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                        <div class="menu-item" onclick="showToast('我的兼职申请')">
+                            <i class="fas fa-edit" style="color: #5AC8FA;"></i>
+                            <span>我的兼职申请</span>
+                            <i class="fas fa-chevron-right arrow"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 我的资源 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title">我的资源</span>
+                    </div>
+                    <div class="resource-grid">
+                        <div class="resource-item" onclick="showToast('已上传资源')">
+                            <i class="fas fa-cloud-upload-alt" style="color: #7B61FF;"></i>
+                            <div class="resource-num">12</div>
+                            <div class="resource-name">已上传资源</div>
+                        </div>
+                        <div class="resource-item" onclick="showToast('下载记录')">
+                            <i class="fas fa-download" style="color: #34C759;"></i>
+                            <div class="resource-num">28</div>
+                            <div class="resource-name">下载记录</div>
+                        </div>
+                        <div class="resource-item" onclick="showToast('课程管理')">
+                            <i class="fas fa-book" style="color: #FF9500;"></i>
+                            <div class="resource-num">6</div>
+                            <div class="resource-name">课程管理</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 我的成长 -->
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-title">我的成长</span>
+                    </div>
+                    <div class="growth-grid">
+                        <div class="growth-card" onclick="showToast('达人认证')">
+                            <i class="fas fa-medal" style="color: #FFCC00;"></i>
+                            <div class="growth-name">达人认证</div>
+                            <div class="growth-progress">完成度 75%</div>
+                        </div>
+                        <div class="growth-card" onclick="showToast('过往评价')">
+                            <i class="fas fa-star" style="color: #FFCC00;"></i>
+                            <div class="growth-name">过往评价</div>
+                            <div class="growth-rating">4.9星</div>
+                        </div>
+                        <div class="growth-card" onclick="showToast('勋章墙')">
+                            <i class="fas fa-trophy" style="color: #FFCC00;"></i>
+                            <div class="growth-name">勋章墙</div>
+                            <div class="growth-count">已获得3个</div>
+                        </div>
+                        <div class="growth-card" onclick="showToast('学分银行')">
+                            <i class="fas fa-graduation-cap" style="color: #7B61FF;"></i>
+                            <div class="growth-name">学分银行</div>
+                            <div class="growth-score">当前580学分</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 底部功能入口 -->
+                <div class="bottom-functions">
+                    <div class="function-item" onclick="showToast('设置')">
+                        <i class="fas fa-cog"></i>
+                        <span>设置</span>
+                    </div>
+                    <div class="function-item" onclick="showToast('客服')">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>客服</span>
+                    </div>
+                    <div class="function-item" onclick="showToast('帮助中心')">
+                        <i class="fas fa-question-circle"></i>
+                        <span>帮助中心</span>
+                    </div>
+                </div>
+                
+                <div class="bottom-spacer"></div>
+            </div>
+        </div>
+        
+        <!-- ========== 底部导航栏 ========== -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" data-page="discover">
+                <i class="fas fa-compass"></i>
+                <span>发现</span>
+            </div>
+            <div class="nav-item center" onclick="showToast('发布内容')">
+                <div class="nav-center-btn">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            <div class="nav-item" data-page="message">
+                <i class="fas fa-comment-dots"></i>
+                <span>消息</span>
+                <span class="nav-badge">3</span>
+            </div>
+            <div class="nav-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </div>
+        </nav>
+        
+        <!-- Toast提示 -->
+        <div class="toast" id="toast"></div>
+    </div>
+    
+    <!-- 脚本文件 -->
+    <script>
+/**
+ * 技遇青年 - JavaScript交互逻辑
+ * 完全按照设计规范实现
+ */
+
+// ============================================
+// 全局变量
+// ============================================
+let currentPage = 'home';
+let touchStartX = 0;
+let touchEndX = 0;
+
+// ============================================
+// 页面切换
+// ============================================
+function switchPage(page) {
+    if (page === currentPage) return;
+    
+    const currentEl = document.getElementById('page-' + currentPage);
+    const targetEl = document.getElementById('page-' + page);
+    
+    if (!currentEl || !targetEl) return;
+    
+    // 移除当前页面的active类
+    currentEl.classList.remove('active');
+    
+    // 添加目标页面的active类
+    targetEl.classList.add('active');
+    
+    // 更新底部导航状态
+    updateNavActive(page);
+    
+    // 更新当前页面
+    currentPage = page;
+    
+    // 滚动到顶部
+    targetEl.scrollTop = 0;
+}
+
+function updateNavActive(page) {
+    document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+        if (item.dataset.page === page) {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+}
+
+// ============================================
+// 底部导航点击事件
+// ============================================
+document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+    item.addEventListener('click', (e) => {
+        const page = item.dataset.page;
+        if (page) {
+            switchPage(page);
+        }
+    });
+});
+
+// ============================================
+// 触摸滑动切换页面
+// ============================================
+document.querySelectorAll('.page').forEach(page => {
+    page.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    page.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+});
+
+function handleSwipe() {
+    const swipeThreshold = 80;
+    const diff = touchStartX - touchEndX;
+    
+    if (Math.abs(diff) < swipeThreshold) return;
+    
+    const pages = ['home', 'discover', 'message', 'profile'];
+    const currentIndex = pages.indexOf(currentPage);
+    
+    if (diff > 0) {
+        if (currentIndex < pages.length - 1) {
+            switchPage(pages[currentIndex + 1]);
+        }
+    } else {
+        if (currentIndex > 0) {
+            switchPage(pages[currentIndex - 1]);
+        }
+    }
+}
+
+// ============================================
+// 键盘导航
+// ============================================
+document.addEventListener('keydown', (e) => {
+    const pages = ['home', 'discover', 'message', 'profile'];
+    const currentIndex = pages.indexOf(currentPage);
+    
+    if (e.key === 'ArrowRight' && currentIndex < pages.length - 1) {
+        switchPage(pages[currentIndex + 1]);
+    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        switchPage(pages[currentIndex - 1]);
+    }
+});
+
+// ============================================
+// Toast提示
+// ============================================
+let toastTimer = null;
+
+function showToast(message, duration = 2000) {
+    const toast = document.getElementById('toast');
+    
+    if (toastTimer) {
+        clearTimeout(toastTimer);
+    }
+    
+    toast.textContent = message;
+    toast.classList.add('show');
+    
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, duration);
+}
+
+// ============================================
+// 消息Tab切换
+// ============================================
+document.querySelectorAll('.tab-pill').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab-pill').forEach(t => {
+            t.classList.remove('active');
+        });
+        tab.classList.add('active');
+        showToast('切换到：' + tab.textContent);
+    });
+});
+
+// ============================================
+// 搜索框聚焦效果
+// ============================================
+document.querySelectorAll('.search-box input, .search-box-white input').forEach(input => {
+    input.addEventListener('focus', () => {
+        input.parentElement.style.boxShadow = '0 2px 12px rgba(123, 97, 255, 0.15)';
+    });
+    
+    input.addEventListener('blur', () => {
+        input.parentElement.style.boxShadow = 'none';
+    });
+});
+
+// ============================================
+// 话题标签点击
+// ============================================
+document.querySelectorAll('.topic-tag, .topic-border').forEach(tag => {
+    tag.addEventListener('click', () => {
+        const topic = tag.textContent;
+        showToast('搜索：' + topic);
+    });
+});
+
+// ============================================
+// 点赞功能
+// ============================================
+document.querySelectorAll('.feed-actions span:nth-child(2), .qa-footer span:nth-child(3)').forEach(btn => {
+    if (btn.querySelector('.fa-heart')) {
+        btn.style.cursor = 'pointer';
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const icon = btn.querySelector('i');
+            let count = parseInt(btn.textContent.trim());
+            
+            if (icon.classList.contains('fas')) {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                btn.innerHTML = '<i class="far fa-heart"></i> ' + (count - 1);
+            } else {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                icon.style.color = '#FF3B30';
+                btn.innerHTML = '<i class="fas fa-heart" style="color: #FF3B30;"></i> ' + (count + 1);
+            }
+        });
+    }
+});
+
+// ============================================
+// 初始化
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('技遇青年小程序已加载');
+    document.getElementById('page-home').classList.add('active');
+});
+
+// ============================================
+// 模拟API
+// ============================================
+const API = {
+    getHomeData: () => Promise.resolve({}),
+    getDiscoverData: () => Promise.resolve({}),
+    getMessages: () => Promise.resolve({}),
+    toggleLike: () => Promise.resolve({ success: true })
+};
+
+</script>
+</body>
+</html>

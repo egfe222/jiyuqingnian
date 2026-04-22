@@ -1,0 +1,16 @@
+node_modules/
+.deploy/
+.git/
+.vscode/
+*.log
+*.py
+deploy*.bat
+upload*.js
+upload*.py
+fix_logo.py
+build_allinone.py
+img2base64.py
+test.js
+debug.js
+run_upload.bat
+*.lock
